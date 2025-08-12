@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>PAS Helper – Placental Implantation Disorders</title>
+  <meta name="description" content="Strumento clinico-educazionale per supportare la valutazione dei disordini di impianto placentare (Placenta Accreta Spectrum).">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+    <h1>PAS Helper</h1>
+    <p class="subtitle">Placental Implantation Disorders (Placenta Accreta Spectrum)</p>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2>Dati Paziente</h2>
+      <div class="grid two">
+        <label>Nome/Codice paziente
+          <input id="patient" type="text" placeholder="Es: Rossi M. / ID12345" />
+        </label>
+        <label>Età (anni)
+          <input id="age" type="number" min="10" max="60" placeholder="Es: 34" />
+        </label>
+        <label>EG (settimane)
+          <input id="ga" type="number" min="4" max="45" placeholder="Età gestazionale" />
+        </label>
+        <label>Indagine
+          <select id="modality">
+            <option value="US">Ecografia</option>
+            <option value="MRI">RM</option>
+            <option value="US+MRI">Ecografia + RM</option>
+          </select>
+        </label>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Fattori di rischio</h2>
+      <div class="grid three">
+        <label><input type="checkbox" class="rf" value="Placenta previa" /> Placenta previa</label>
+        <label><input type="checkbox" class="rf" value="Precedenti tagli cesarei" /> Precedenti TC</label>
+        <label><input type="checkbox" class="rf" value="Precedenti interventi uterini" /> Precedenti interventi uterini</label>
+        <label><input type="checkbox" class="rf" value="Placenta anteriore/bassa" /> Placenta anteriore/bassa</label>
+        <label><input type="checkbox" class="rf" value="Multiparità" /> Multiparità</label>
+        <label><input type="checkbox" class="rf" value="Fecondazione assistita" /> PMA</label>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Reperti ecografici (US)</h2>
+      <div class="grid two">
+        <label><input type="checkbox" class="us" value="Perdita della 'clear zone' retroplacentare" /> Perdita della “clear zone”</label>
+        <label><input type="checkbox" class="us" value="Placental lacunae numerose e irregolari" /> Lacune placentari (numerose/irregolari)</label>
+        <label><input type="checkbox" class="us" value="Vasi 'bridging' uterovescicali" /> Vasi “bridging” utero-vescicali</label>
+        <label><input type="checkbox" class="us" value="Assottigliamento miometriale &lt; 1 mm" /> Miometrio &lt; 1 mm</label>
+        <label><input type="checkbox" class="us" value="Interruzione della giunzione utero-placentare" /> Discontinuità interfaccia U-P</label>
+        <label><input type="checkbox" class="us" value="Bulging uterino / contorno esterno convesso" /> Uterine bulge</label>
+        <label><input type="checkbox" class="us" value="Irregolarità/Interruzione della parete vescicale" /> Interruzione parete vescicale</label>
+        <label><input type="checkbox" class="us" value="Vascolarizzazione anomala subplacentare" /> Vascolarizzazione anomala</label>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Reperti RM</h2>
+      <div class="grid two">
+        <label><input type="checkbox" class="mri" value="Bande intraplacentari ipointense in T2" /> Bande T2 ipointense</label>
+        <label><input type="checkbox" class="mri" value="Irregolarità/Discontinuità della giunzione utero-placentare" /> Discontinuità interfaccia U-P</label>
+        <label><input type="checkbox" class="mri" value="Assottigliamento/Interruzione miometriale" /> Miometrio assottigliato/interrotto</label>
+        <label><input type="checkbox" class="mri" value="Uterine bulge / contorno uterino convesso" /> Uterine bulge</label>
+        <label><input type="checkbox" class="mri" value="Estensione oltre il miometrio verso sierosa" /> Estensione verso sierosa</label>
+        <label><input type="checkbox" class="mri" value="Estensione nei tessuti perivescicali/vescica" /> Estensione nei tessuti perivescicali/vescica</label>
+        <label><input type="checkbox" class="mri" value="Vascolarizzazione anomala/Plessi serpiginosi" /> Vasi anomali/serpiginosi</label>
+        <label><input type="checkbox" class="mri" value="Massa esofitica placentare" /> Massa esofitica</label>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Stima qualitativa (non vincolante)</h2>
+      <p class="muted">Heuristica semplificata a scopo operativo. Non sostituisce la valutazione clinica-multidisciplinare o linee guida ufficiali.</p>
+      <div class="grid two">
+        <label><input type="checkbox" class="extent" value="Segni superficiali senza interruzione miometriale" /> Segni superficiali senza interruzione miometriale</label>
+        <label><input type="checkbox" class="extent" value="Probabile interruzione miometriale" /> Probabile interruzione miometriale</label>
+        <label><input type="checkbox" class="extent" value="Estensione oltre il miometrio con coinvolgimento sierosa" /> Estensione oltre miometrio (sierosa)</label>
+        <label><input type="checkbox" class="extent" value="Sospetto coinvolgimento vescicale/adiacenze" /> Sospetto coinvolgimento vescicale/adiacenze</label>
+      </div>
+      <div class="result card-lite">
+        <div id="suggestion" class="suggestion">In attesa di input…</div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Conclusione automatica (bozza)</h2>
+      <textarea id="summary" rows="10" placeholder="La bozza verrà generata qui…"></textarea>
+      <div class="buttons">
+        <button id="btn-generate">Genera bozza</button>
+        <button id="btn-copy">Copia</button>
+        <button id="btn-print">Stampa/Esporta PDF</button>
+        <button id="btn-reset" class="ghost">Reset</button>
+      </div>
+      <p class="disclaimer">Disclaimer: strumento educativo destinato a professionisti sanitari. Verificare sempre con linee guida/MDT locali.</p>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2025 PAS Helper · Prototipo statico. Autore: ChatGPT per Angelo.</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
